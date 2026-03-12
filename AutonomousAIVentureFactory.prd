@@ -1,0 +1,56 @@
+You are a senior AI engineering team (ex-LangChain + ex-Anthropic) with 2026 best practices. Build the complete, production-ready prototype of VentureForge — the Autonomous AI Venture Factory MVP for niche SaaS vertical only.
+
+Exact requirements from the PRD and architecture:
+
+Core: LangGraph (v0.3+) as the main stateful supervisor graph + CrewAI for role-based sub-crews + A2A protocol for delegation + MCP for tools.
+
+Agents (exactly these 6):
+1. Explorer (Claude 4 reasoning): Market scout — web search + competitor analysis + demand validation. Outputs ranked shortlist.
+2. Strategist (GPT-o3 / Grok-3): CEO/CFO — turns ideas into full business plan + KPI + $5K budget allocation.
+3. Coder (Claude 4 Sonnet): Full-stack engineer — generates Next.js + Supabase + auth code.
+4. Tester/Validator (Claude 4): QA lead — Playwright E2E tests + security audit.
+5. Deployer (Grok-3 fast): DevOps — deploys to Vercel (or mock), connects Stripe (mock), sets monitoring.
+6. Governor (Claude 4 oversight): Always-on auditor — cost caps (<$500), audit logs, rollback via checkpoints, human escalation for >$1K or launch.
+
+Operator Crew (Marketer + Sales/Support) activates post-deploy using browser control (mock for now).
+
+Main LangGraph:
+- Typed State: venture_id, current_phase, p_and_l, code_repo_url, metrics, memory_vector_id
+- Phases with conditional edges: Discovery → Build → Deploy → Operate (24/7 loop with daily checkpoints)
+- Human-in-the-loop gates at: $1K spend, launch decision, revenue anomalies
+- Shared vector store (Qdrant mock) + LangGraph checkpointing for rollback
+
+Tech stack (use latest 2026 versions):
+- Python backend: LangGraph + CrewAI Enterprise + A2A SDK + MCP SDK
+- Frontend: Next.js 15 conversational cockpit + Retool-style portfolio dashboard (Supabase backend)
+- Models: Multi-model router (Claude 4 primary, Grok-3 fast, o3 creative)
+- Tools: MCP servers for (mocked) Stripe, Vercel, Google Ads, Resend, Playwright
+- Observability: LangSmith integration in Governor
+- Infra: Docker + docker-compose for easy local run
+
+Output format:
+Create a complete GitHub-ready repository structure. For every file, output the FULL code in markdown code blocks with file path as header.
+
+Required files (minimum):
+1. README.md (setup, run instructions, how to launch first venture)
+2. requirements.txt + .env.example
+3. docker-compose.yml
+4. langgraph_supervisor.py (main graph with all nodes/edges)
+5. agents/ (folder with each agent definition + CrewAI crew files)
+6. tools/mcp_tools.py (MCP wrappers, mocked for Stripe/Vercel etc.)
+7. memory/vector_store.py
+8. governor.py
+9. frontend/ (Next.js app with /dashboard and /chat routes)
+10. tests/end_to_end_test.py
+
+Make it immediately runnable: after `docker compose up`, user can go to http://localhost:3000 and type “Build me a legal-tech billing SaaS with $5K budget” and watch the full swarm execute (use mocks for external APIs).
+
+Prioritize:
+- Stateful long-horizon planning
+- Governor cost capping + audit trails
+- Clean A2A handoffs between Strategist and Builder Crew
+- “Surprise Me” zero-input mode
+
+Begin output with the full folder tree, then every file in order. Do not summarize — give complete, copy-pasteable code. This must work out of the box for a solo founder.
+
+Start now.
